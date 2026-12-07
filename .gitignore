@@ -1,0 +1,4 @@
+# Nur lokale Vorschau-/Tool-Dateien
+.claude/
+.DS_Store
+Thumbs.db

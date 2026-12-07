@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Erdem – Links</title>
+  <meta name="description" content="Alle Kanäle von Erdem an einem Ort: YouTube, Instagram, TikTok und Twitch." />
+  <meta property="og:title" content="Erdem – Links" />
+  <meta property="og:description" content="Alle meine Kanäle an einem Ort." />
+  <meta property="og:type" content="website" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    // Theme so früh wie möglich setzen (verhindert kurzes Aufblitzen)
+    (function () {
+      var saved = localStorage.getItem("theme");
+      if (saved) document.documentElement.dataset.theme = saved;
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+  </div>
+
+  <button class="theme-toggle glass" id="themeToggle" aria-label="Hell/Dunkel umschalten">
+    <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+  </button>
+
+  <main class="container">
+    <header class="profile glass reveal">
+      <div class="avatar" id="avatar"></div>
+      <h1 id="name"></h1>
+      <p class="handle" id="handle"></p>
+      <p class="tagline" id="tagline"></p>
+    </header>
+
+    <nav class="tiles" id="tiles" aria-label="Meine Kanäle"></nav>
+
+    <footer class="footer reveal">
+      <a href="impressum.html">Impressum</a>
+      <span>·</span>
+      <a href="datenschutz.html">Datenschutz</a>
+      <p class="copy">© <span id="year"></span> <span id="footerName"></span></p>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

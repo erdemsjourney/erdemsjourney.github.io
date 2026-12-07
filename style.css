@@ -1,0 +1,272 @@
+/* ============ Farben / Theme ============ */
+:root {
+  --bg: #eef1f8;
+  --text: #15172b;
+  --muted: #5b6080;
+  --glass: rgba(255, 255, 255, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --glass-shadow: 0 8px 32px rgba(40, 50, 100, 0.15);
+  --blob1: #8ec5ff;
+  --blob2: #ffb3d9;
+  --blob3: #b8a6ff;
+  --radius: 24px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0c1a;
+    --text: #f2f3ff;
+    --muted: #a3a8cc;
+    --glass: rgba(255, 255, 255, 0.07);
+    --glass-border: rgba(255, 255, 255, 0.16);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    --blob1: #3a46ff;
+    --blob2: #c3147a;
+    --blob3: #7a2cff;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b0c1a;
+  --text: #f2f3ff;
+  --muted: #a3a8cc;
+  --glass: rgba(255, 255, 255, 0.07);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  --blob1: #3a46ff;
+  --blob2: #c3147a;
+  --blob3: #7a2cff;
+}
+
+/* ============ Basis ============ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { min-height: 100%; }
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.5s, color 0.5s;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a { color: inherit; }
+
+/* ============ Animierter Hintergrund ============ */
+.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+
+.blob {
+  position: absolute;
+  width: 55vmax;
+  height: 55vmax;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.65;
+  transition: background 0.6s;
+  animation: float 22s ease-in-out infinite alternate;
+}
+.b1 { background: var(--blob1); top: -20vmax; left: -15vmax; }
+.b2 { background: var(--blob2); bottom: -25vmax; right: -15vmax; animation-delay: -7s; }
+.b3 { background: var(--blob3); top: 30%; left: 40%; width: 35vmax; height: 35vmax; animation-delay: -14s; }
+
+@keyframes float {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(8vmax, 6vmax) scale(1.1); }
+  100% { transform: translate(-6vmax, 10vmax) scale(0.95); }
+}
+
+/* ============ Glas ============ */
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+/* ============ Layout ============ */
+.container {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 72px 20px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* ============ Profil ============ */
+.profile {
+  border-radius: var(--radius);
+  padding: 32px 24px 26px;
+  text-align: center;
+}
+
+.avatar {
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 44px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #6a7bff, #c55cff, #ff6fa8);
+  box-shadow: 0 0 0 4px var(--glass-border), 0 10px 30px rgba(120, 90, 255, 0.4);
+  overflow: hidden;
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.profile h1 { font-size: 1.7rem; letter-spacing: -0.02em; }
+.handle { color: var(--muted); font-size: 0.95rem; margin-top: 2px; }
+.tagline { margin-top: 12px; line-height: 1.5; }
+
+/* ============ Kacheln ============ */
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.tile {
+  position: relative;
+  display: block;
+  border-radius: var(--radius);
+  overflow: hidden;
+  text-decoration: none;
+  isolation: isolate;
+  box-shadow: var(--glass-shadow);
+  transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s;
+}
+.tile.large { grid-column: span 2; aspect-ratio: 2.4 / 1; }
+.tile.small { aspect-ratio: 1 / 1; }
+
+.tile-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  transition: transform 0.6s cubic-bezier(.2,.8,.2,1);
+}
+
+/* Glanz-Effekt, der beim Hover darüber läuft */
+.tile-shine {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.8s ease;
+}
+
+.tile-content {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.tile-icon { width: 30px; height: 30px; flex-shrink: 0; }
+.tile-icon svg { width: 100%; height: 100%; }
+
+.tile-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.tile-title { font-weight: 700; font-size: 1.05rem; }
+.tile-sub { font-size: 0.8rem; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.arrow { width: 20px; height: 20px; flex-shrink: 0; transition: transform 0.3s; }
+
+.tile:hover, .tile:focus-visible { transform: translateY(-4px) scale(1.02); box-shadow: 0 16px 40px rgba(0,0,0,0.3); }
+.tile:hover .tile-bg { transform: scale(1.08); }
+.tile:hover .tile-shine { transform: translateX(120%); }
+.tile:hover .arrow { transform: translate(3px, -3px); }
+.tile:active { transform: scale(0.98); }
+.tile:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+
+/* Kleine Kacheln: Inhalt kompakter */
+.tile.small .tile-content { flex-direction: column; align-items: flex-start; gap: 6px; }
+.tile.small .arrow { position: absolute; top: 10px; right: 12px; }
+
+/* ============ Theme-Button ============ */
+.theme-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  z-index: 10;
+  transition: transform 0.3s;
+}
+.theme-toggle:hover { transform: rotate(20deg) scale(1.08); }
+.theme-toggle svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; grid-area: 1 / 1; transition: opacity 0.3s, transform 0.4s; }
+
+/* Hell: Mond zeigen; Dunkel: Sonne zeigen */
+.icon-sun { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .icon-sun { opacity: 1; transform: none; }
+  :root:not([data-theme="light"]) .icon-moon { opacity: 0; transform: rotate(90deg) scale(0.5); }
+}
+:root[data-theme="dark"] .icon-sun { opacity: 1; transform: none; }
+:root[data-theme="dark"] .icon-moon { opacity: 0; transform: rotate(90deg) scale(0.5); }
+
+/* ============ Footer ============ */
+.footer { text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
+.footer a { text-decoration: none; }
+.footer a:hover { color: var(--text); text-decoration: underline; }
+.footer span { margin: 0 6px; }
+.copy { margin-top: 8px; font-size: 0.8rem; }
+
+/* ============ Einblend-Animation ============ */
+.reveal { opacity: 0; transform: translateY(18px) scale(0.98); }
+.reveal.in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.7s ease var(--d, 0ms), transform 0.7s cubic-bezier(.2,.8,.2,1) var(--d, 0ms), box-shadow 0.35s;
+}
+.tile.reveal.in:hover { transform: translateY(-4px) scale(1.02); transition-delay: 0ms; }
+
+/* ============ Unterseiten (Impressum/Datenschutz) ============ */
+.legal {
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  line-height: 1.65;
+}
+.legal h1 { font-size: 1.6rem; margin-bottom: 18px; }
+.legal h2 { font-size: 1.1rem; margin: 22px 0 6px; }
+.legal p, .legal li { color: var(--text); }
+.legal ul { padding-left: 20px; }
+.legal .placeholder { background: rgba(255, 200, 0, 0.25); padding: 0 4px; border-radius: 4px; }
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  align-self: flex-start;
+}
+
+/* ============ Bewegung reduzieren, wenn gewünscht ============ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+@media (max-width: 380px) {
+  .tile-title { font-size: 0.95rem; }
+  .tile-icon { width: 26px; height: 26px; }
+}

@@ -25,20 +25,26 @@
     <span class="blob b3"></span>
   </div>
 
-  <button class="theme-toggle glass" id="themeToggle" aria-label="Hell/Dunkel umschalten">
-    <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
-    <svg class="icon-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
-  </button>
-
   <main class="container">
-    <header class="profile glass reveal">
+    <!-- Obere Leiste wie bei Linktree: links Theme, rechts Teilen -->
+    <div class="topbar">
+      <button class="round-btn glass" id="themeToggle" aria-label="Hell/Dunkel umschalten">
+        <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <button class="round-btn glass" id="shareProfile" aria-label="Seite teilen">
+        <svg viewBox="0 0 24 24"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v6.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V12"/></svg>
+      </button>
+    </div>
+
+    <header class="profile reveal">
       <div class="avatar" id="avatar"></div>
       <h1 id="name"></h1>
-      <p class="handle" id="handle"></p>
       <p class="tagline" id="tagline"></p>
+      <div class="socials" id="socials" aria-label="Social Media"></div>
     </header>
 
-    <nav class="tiles" id="tiles" aria-label="Meine Kanäle"></nav>
+    <div id="sections"></div>
 
     <footer class="footer reveal">
       <a href="impressum.html">Impressum</a>
@@ -47,6 +53,28 @@
       <p class="copy">© <span id="year"></span> <span id="footerName"></span></p>
     </footer>
   </main>
+
+  <!-- Teilen-Fenster (wie bei Linktree) -->
+  <div class="sheet-backdrop" id="shareBackdrop" hidden>
+    <div class="sheet glass" role="dialog" aria-modal="true" aria-labelledby="shareHeading">
+      <div class="sheet-head">
+        <h2 id="shareHeading">Link teilen</h2>
+        <button class="sheet-close" id="shareClose" aria-label="Schließen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="sheet-preview">
+        <span class="sheet-thumb" id="shareThumb"></span>
+        <span class="sheet-info">
+          <span class="sheet-title" id="shareTitle"></span>
+          <span class="sheet-url" id="shareUrl"></span>
+        </span>
+      </div>
+      <div class="share-row" id="shareOptions"></div>
+    </div>
+  </div>
+
+  <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 
   <script src="config.js"></script>
   <script src="main.js"></script>

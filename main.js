@@ -64,33 +64,89 @@ document.getElementById("socials").innerHTML = (SITE.socials || [])
   )
   .join("");
 
+// ---------- Akzentfarbe ----------
+if (SITE.accent) document.documentElement.style.setProperty("--accent", SITE.accent);
+
+// ---------- Über mich ----------
+const aboutEl = document.getElementById("about");
+if (SITE.about) aboutEl.querySelector("p").textContent = SITE.about;
+else aboutEl.remove();
+
+// Leuchtfarbe beim Hover je Plattform
+const GLOW = {
+  tiktok: "#fe2c55",
+  instagram: "#e1306c",
+  twitch: "#9146ff",
+  youtube: "#ff0033",
+  discord: "#5865f2",
+  mail: "#9aa3b5",
+  link: "#9146ff",
+};
+const glowOf = (l) => esc(l.glow || GLOW[l.icon] || GLOW.link);
+const badgeHtml = (b) => (b ? `<span class="badge">${esc(b)}</span>` : "");
+const shareBtn = (l) =>
+  `<button class="more" data-url="${esc(l.url)}" data-title="${esc(l.title)}" data-icon="${esc(l.icon)}" data-bg="${bgOf(l)}" aria-label="${esc(l.title)} teilen">${DOTS}</button>`;
+
 // ---------- Abschnitte & Links ----------
 function renderButton(l) {
   return `
-  <div class="link-wrap reveal">
+  <div class="link-wrap reveal" style="--glow:${glowOf(l)}">
     <a class="link-btn glass" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">
       <span class="thumb" style="background:${bgOf(l)}">${l.image ? "" : ICONS[l.icon] || ICONS.link}</span>
-      <span class="link-title">${esc(l.title)}</span>
+      <span class="link-title">${esc(l.title)}${badgeHtml(l.badge)}</span>
     </a>
-    <button class="more" data-url="${esc(l.url)}" data-title="${esc(l.title)}" data-icon="${esc(l.icon)}" data-bg="${bgOf(l)}" aria-label="${esc(l.title)} teilen">${DOTS}</button>
+    ${shareBtn(l)}
   </div>`;
 }
 
 function renderFeatured(l) {
   return `
-  <div class="link-wrap featured-wrap reveal">
+  <div class="link-wrap featured-wrap reveal" style="--glow:${glowOf(l)}">
     <a class="featured glass" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">
       <span class="featured-media">
         <span class="featured-bg" style="background:${bgOf(l)}"></span>
         ${l.image ? "" : `<span class="featured-icon">${ICONS[l.icon] || ICONS.link}</span>`}
+        ${l.badge ? `<span class="badge badge-float">${esc(l.badge)}</span>` : ""}
       </span>
       <span class="featured-text">
         <span class="link-title">${esc(l.title)}</span>
         ${l.subtitle ? `<span class="featured-sub">${esc(l.subtitle)}</span>` : ""}
       </span>
     </a>
-    <button class="more" data-url="${esc(l.url)}" data-title="${esc(l.title)}" data-icon="${esc(l.icon)}" data-bg="${bgOf(l)}" aria-label="${esc(l.title)} teilen">${DOTS}</button>
+    ${shareBtn(l)}
   </div>`;
+}
+
+// ---------- Neuestes Video ----------
+const PLAY =
+  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>';
+const VIDEO_GRADIENT = {
+  tiktok: "linear-gradient(135deg, #25f4ee 0%, #1a1a2e 50%, #fe2c55 100%)",
+  youtube: "linear-gradient(135deg, #ff4e50 0%, #c3142d 100%)",
+};
+function renderLatestVideo() {
+  const v = SITE.latestVideo;
+  if (!v || v.show === false || !v.url) return "";
+  const p = v.platform === "youtube" ? "youtube" : "tiktok";
+  const item = { ...v, icon: p, gradient: VIDEO_GRADIENT[p] };
+  const pName = p === "youtube" ? "YouTube" : "TikTok";
+  return `
+  <section class="section">
+    <h2 class="section-title reveal">Neuestes Video</h2>
+    <div class="link-wrap video-wrap reveal" style="--glow:${glowOf(item)}">
+      <a class="video-card glass" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">
+        <span class="video-thumb" style="background:${bgOf(item)}">
+          <span class="video-play">${PLAY}</span>
+        </span>
+        <span class="video-text">
+          ${badgeHtml(v.badge)}
+          <span class="link-title">${esc(v.title)}</span>
+          <span class="video-platform"><span class="video-pi">${ICONS[p]}</span>auf ${pName} ansehen</span>
+        </span>
+      </a>
+      ${shareBtn(item)}
+    </div>
+  </section>`;
 }
 
 document.getElementById("sections").innerHTML = (SITE.sections || [])
@@ -99,9 +155,44 @@ document.getElementById("sections").innerHTML = (SITE.sections || [])
     <section class="section">
       ${sec.heading ? `<h2 class="section-title reveal">${esc(sec.heading)}</h2>` : ""}
       ${sec.links.map((l) => (l.style === "featured" ? renderFeatured(l) : renderButton(l))).join("")}
-    </section>`
+    </section>${sec.showLatestVideoAfter ? renderLatestVideo() : ""}`
   )
   .join("");
+
+// ---------- Streamplan ----------
+function renderSchedule() {
+  const s = SITE.schedule;
+  if (!s || s.show === false || !s.plan?.length) return "";
+  const today = new Date().getDay(); // 0 = Sonntag … 6 = Samstag
+  const rows = s.plan
+    .map((d) => {
+      const isToday = (d.days || []).includes(today);
+      const times = (d.times || []).length
+        ? d.times.map((t) => `<span class="time">${esc(t)}</span>`).join("")
+        : `<span class="time time-none">${d.off ? "Pause" : "Flexibel"}</span>`;
+      return `
+      <li class="day${isToday ? " today" : ""}${d.off ? " off" : ""}">
+        <div class="day-head">
+          <span class="day-name">${esc(d.name)}</span>
+          ${isToday ? `<span class="badge badge-today">Heute</span>` : ""}
+          ${d.label ? `<span class="day-label">${esc(d.label)}</span>` : ""}
+        </div>
+        <div class="day-times">${times}</div>
+        ${d.note ? `<p class="day-note">${esc(d.note)}</p>` : ""}
+      </li>`;
+    })
+    .join("");
+  return `
+  <section class="section">
+    <h2 class="section-title reveal">${esc(s.heading || "Streamplan")}</h2>
+    <div class="schedule glass reveal">
+      ${s.intro ? `<p class="schedule-intro">${esc(s.intro)}</p>` : ""}
+      <ul class="days">${rows}</ul>
+      ${s.url ? `<a class="schedule-link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"><span>${ICONS.twitch}</span>Zum Twitch-Kanal</a>` : ""}
+    </div>
+  </section>`;
+}
+document.getElementById("schedule").innerHTML = renderSchedule();
 
 // ---------- Teilen (wie das ⋮-Menü bei Linktree) ----------
 const toast = document.getElementById("toast");

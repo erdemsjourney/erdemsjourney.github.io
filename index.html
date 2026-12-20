@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-  <meta name="theme-color" content="#0b0c1a" />
+  <meta name="theme-color" content="#0d0a1c" />
 
   <!-- Vorschau beim Teilen (WhatsApp, Discord, Instagram, X …)
        WICHTIG beim Veröffentlichen: og:image und og:url auf die volle Adresse
@@ -34,6 +34,7 @@
       if (saved) document.documentElement.dataset.theme = saved;
     })();
   </script>
+  <link rel="preload" href="assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -62,7 +63,14 @@
       <div class="socials" id="socials" aria-label="Social Media"></div>
     </header>
 
+    <section class="about glass reveal" id="about" aria-label="Über mich">
+      <h2>Über mich</h2>
+      <p></p>
+    </section>
+
     <div id="sections"></div>
+
+    <div id="schedule"></div>
 
     <footer class="footer reveal">
       <a href="impressum.html">Impressum</a>

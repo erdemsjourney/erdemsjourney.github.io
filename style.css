@@ -23,7 +23,7 @@
   --bg: #f1eefb;
   --text: #19132b;
   --muted: #5f587a;
-  --glass: rgba(255, 255, 255, 0.45);
+  --glass: rgba(255, 255, 255, 0.55);
   --glass-hover: rgba(255, 255, 255, 0.62);
   --glass-border: rgba(255, 255, 255, 0.7);
   --glass-shadow: 0 8px 32px rgba(70, 40, 130, 0.15);
@@ -39,7 +39,7 @@
     --bg: #0d0a1c;
     --text: #f3f0ff;
     --muted: #aca4cf;
-    --glass: rgba(255, 255, 255, 0.07);
+    --glass: rgba(255, 255, 255, 0.08);
     --glass-hover: rgba(255, 255, 255, 0.13);
     --glass-border: rgba(255, 255, 255, 0.16);
     --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
@@ -53,7 +53,7 @@
   --bg: #0d0a1c;
   --text: #f3f0ff;
   --muted: #aca4cf;
-  --glass: rgba(255, 255, 255, 0.07);
+  --glass: rgba(255, 255, 255, 0.08);
   --glass-hover: rgba(255, 255, 255, 0.13);
   --glass-border: rgba(255, 255, 255, 0.16);
   --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
@@ -78,21 +78,22 @@ a { color: inherit; }
 button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
 
 /* ============ Animierter Hintergrund ============ */
-.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+/* Eigene Ebene für den Hintergrund -> kein Neuzeichnen/Flackern beim Scrollen */
+.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; contain: strict; transform: translateZ(0); }
 
+/* Weiche Farbflecken als Verlauf statt Live-Weichzeichner (spart viel Rechenleistung) */
 .blob {
   position: absolute;
-  width: 55vmax;
-  height: 55vmax;
+  width: 75vmax;
+  height: 75vmax;
   border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.65;
-  transition: background 0.6s;
+  opacity: 0.7;
+  will-change: transform;
   animation: float 22s ease-in-out infinite alternate;
 }
-.b1 { background: var(--blob1); top: -20vmax; left: -15vmax; }
-.b2 { background: var(--blob2); bottom: -25vmax; right: -15vmax; animation-delay: -7s; }
-.b3 { background: var(--blob3); top: 30%; left: 40%; width: 35vmax; height: 35vmax; animation-delay: -14s; }
+.b1 { background: radial-gradient(circle closest-side, var(--blob1), transparent); top: -30vmax; left: -25vmax; }
+.b2 { background: radial-gradient(circle closest-side, var(--blob2), transparent); bottom: -35vmax; right: -25vmax; animation-delay: -7s; }
+.b3 { background: radial-gradient(circle closest-side, var(--blob3), transparent); top: 20%; left: 30%; width: 50vmax; height: 50vmax; animation-delay: -14s; }
 
 @keyframes float {
   0%   { transform: translate(0, 0) scale(1); }
@@ -105,6 +106,10 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
   background: var(--glass);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
+}
+/* Echte Glas-Unschärfe nur bei Elementen, die über dem Inhalt schweben
+   (bei scrollenden Elementen verursacht sie in Chrome/Edge ein Flackern am Bildschirmrand) */
+.round-btn.glass, .sheet.glass, .toast.glass {
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
 }
@@ -393,9 +398,7 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
   display: grid;
   place-items: center;
   color: #fff;
-  background: rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(0, 0, 0, 0.45);
   border: 1px solid rgba(255, 255, 255, 0.35);
   transition: transform 0.3s;
 }

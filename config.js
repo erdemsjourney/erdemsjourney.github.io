@@ -66,7 +66,7 @@ const SITE = {
   latestVideo: {
     show: true,
     title: "Mein neuestes TikTok",
-    url: "https://www.tiktok.com/@erdems.journey",
+    url: "https://www.tiktok.com/@erdems.journey/video/7721034662084168993",
     platform: "tiktok",
     image: "",
     badge: "Neu",

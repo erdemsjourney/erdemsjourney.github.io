@@ -1,0 +1,19 @@
+© 2026 Erdem Güller – Alle Rechte vorbehalten.
+
+Code, Design, Texte und Bilder dieser Website dürfen ohne vorherige schriftliche
+Erlaubnis nicht kopiert, verändert, veröffentlicht oder anderweitig verwendet
+werden. Gesetzlich erlaubte Nutzungen und die Rechte, die sich aus den
+Nutzungsbedingungen von GitHub ergeben, bleiben unberührt.
+
+Anfragen: erdemsinfluence@gmail.com
+
+Ausgenommen sind Inhalte Dritter:
+- Schriftart "Sora": SIL Open Font License 1.1, siehe assets/fonts/Sora-OFL-LICENSE.txt
+- Logos und Marken der verlinkten Plattformen gehören den jeweiligen Inhabern.
+
+----------------------------------------------------------------------------
+
+© 2026 Erdem Güller – All rights reserved.
+No part of this website's code, design, texts or images may be copied, modified,
+published or reused without prior written permission. Statutory permissions,
+GitHub's Terms of Service and third-party licenses remain unaffected.

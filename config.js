@@ -1,3 +1,4 @@
+/*! © 2026 Erdem Güller – Alle Rechte vorbehalten. Kopieren oder Weiterverwenden nur mit schriftlicher Erlaubnis. */
 /*
  * ============================================================
  *  HIER PFLEGST DU DEINE SEITE
@@ -44,9 +45,8 @@ const SITE = {
 
   // "Über mich" – leer lassen ("") zum Ausblenden
   about:
-    "Hi, ich bin Erdem 👋 Auf meinen Kanälen nehme ich dich mit auf meine Journey – " +
-    "mit Livestreams auf Twitch, Clips auf TikTok und allem, was mich gerade begeistert. " +
-    "Abseits der Kamera findest du mich auch mal auf dem Volleyballfeld.",
+    "Hi, ich bin Erdem 👋 In meinen Livestreams und Videos nehme ich dich mit auf meine Journey. " +
+    "Abseits der Kamera packt mich das Fernweh und ich entdecke gerne neue Orte ✈️",
 
   // Kleine Icons direkt unter dem Profil (aktuell aus, damit jeder Kanal nur 1x vorkommt).
   // Zum Einblenden einfach die "//" vor den Zeilen entfernen.

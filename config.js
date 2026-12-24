@@ -42,7 +42,7 @@ const SITE = {
   // Bildausschnitt für das runde Profilbild:
   //   x / y = Mittelpunkt des Ausschnitts in % des Bildes (0 = links/oben, 100 = rechts/unten)
   //   zoom  = Vergrößerung (1 = ganzes Bild, größer = näher heran)
-  avatarFocus: { x: 49, y: 42, zoom: 2.15 },
+  avatarFocus: { x: 50, y: 50, zoom: 1 },
 
   // "Über mich" – leer lassen ("") zum Ausblenden
   about:

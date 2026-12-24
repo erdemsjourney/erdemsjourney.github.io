@@ -115,7 +115,7 @@ const SITE = {
         },
         {
           title: "Discord",
-          subtitle: "BOOM-CHAT",
+          subtitle: "BOOM CHAT",
           url: "https://discord.gg/dVdvDJ9eHJ",
           icon: "discord",
           gradient: "linear-gradient(135deg, #7984f5 0%, #5865f2 100%)",

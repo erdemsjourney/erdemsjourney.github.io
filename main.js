@@ -83,6 +83,14 @@ const GLOW = {
   mail: "#9aa3b5",
   link: "#9146ff",
 };
+// Farbverlauf-Leuchten der Kacheln: [oben links, Mitte, unten rechts], passend zum Symbol
+const GLOW_DUO = {
+  tiktok: ["#25f4ee", "#92907b", "#fe2c55"],
+  instagram: ["#feb84a", "#d62976", "#4f5bd5"],
+  twitch: ["#c39bff", "#9146ff", "#6441a5"],
+  youtube: ["#ff7a5c", "#ff2a3c", "#c3142d"],
+  discord: ["#9aa5ff", "#6f7bf4", "#4752e0"],
+};
 const glowOf = (l) => esc(l.glow || GLOW[l.icon] || GLOW.link);
 const badgeHtml = (b) => (b ? `<span class="badge">${esc(b)}</span>` : "");
 const shareBtn = (l) =>
@@ -95,6 +103,22 @@ function renderButton(l) {
     <a class="link-btn glass" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">
       <span class="thumb" style="background:${bgOf(l)}">${l.image ? "" : ICONS[l.icon] || ICONS.link}</span>
       <span class="link-title">${esc(l.title)}${badgeHtml(l.badge)}</span>
+    </a>
+    ${shareBtn(l)}
+  </div>`;
+}
+
+// Kachel fürs Raster (layout: "grid")
+function renderTile(l) {
+  const duo = !l.glow && GLOW_DUO[l.icon];
+  return `
+  <div class="link-wrap tile-wrap${l.wide ? " wide" : ""}${duo ? " duo" : ""} reveal" style="--glow:${glowOf(l)}${duo ? `;--glow-a:${duo[0]};--glow-m:${duo[1]};--glow-b:${duo[2]}` : ""}">
+    <a class="tile glass" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">
+      <span class="tile-icon" style="background:${bgOf(l)}">${l.image ? "" : ICONS[l.icon] || ICONS.link}</span>
+      <span class="tile-text">
+        <span class="link-title">${esc(l.title)}${badgeHtml(l.badge)}</span>
+        ${l.subtitle ? `<span class="tile-sub">${esc(l.subtitle)}</span>` : ""}
+      </span>
     </a>
     ${shareBtn(l)}
   </div>`;
@@ -155,7 +179,9 @@ document.getElementById("sections").innerHTML = (SITE.sections || [])
     (sec) => `
     <section class="section">
       ${sec.heading ? `<h2 class="section-title reveal">${esc(sec.heading)}</h2>` : ""}
-      ${sec.links.map((l) => (l.style === "featured" ? renderFeatured(l) : renderButton(l))).join("")}
+      ${sec.layout === "grid"
+        ? `<div class="grid">${sec.links.map(renderTile).join("")}</div>`
+        : sec.links.map((l) => (l.style === "featured" ? renderFeatured(l) : renderButton(l))).join("")}
     </section>${sec.showLatestVideoAfter ? renderLatestVideo() : ""}`
   )
   .join("");
@@ -165,6 +191,22 @@ function renderSchedule() {
   const s = SITE.schedule;
   if (!s || s.show === false || !s.plan?.length) return "";
   const today = new Date().getDay(); // 0 = Sonntag … 6 = Samstag
+  if (s.compact) {
+    // Kurzform: Wochentag (+ Schild), darunter Start- und Endzeit
+    const chips = s.plan
+      .map((d) => {
+        const time = (d.times?.[0] || "").replace(/\s*Uhr\s*$/, "");
+        if (!time) return "";
+        const isToday = (d.days || []).includes(today);
+        return `<span class="live-chip${isToday ? " today" : ""}"><span class="live-day">${isToday ? "Heute" : esc(d.name.slice(0, 2))}${d.label ? `<span class="live-tag">${esc(d.label)}</span>` : ""}</span><span class="live-time">${esc(time)}</span></span>`;
+      })
+      .join("");
+    return `
+    <a class="live-bar glass reveal" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">
+      <span class="live-label"><span class="live-dot"></span>Live</span>
+      <span class="live-chips">${chips}</span>
+    </a>`;
+  }
   const rows = s.plan
     .map((d) => {
       const isToday = (d.days || []).includes(today);

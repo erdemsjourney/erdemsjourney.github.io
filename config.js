@@ -9,12 +9,13 @@
  *    1. Profil (Bild, Name, Spruch)            -> name, tagline, avatar
  *    2. Über mich                              -> about
  *    3. Abschnitte mit Links                   -> sections
- *       (dazwischen: "Neuestes Video"          -> latestVideo)
+ *       (optional: "Neuestes Video"            -> latestVideo, aktuell aus)
  *    4. Streamplan                             -> schedule
  *
  *  Link-Felder (in "sections"):
  *    title     – Text auf dem Button / der Karte
- *    subtitle  – kleine Zeile (nur bei "featured")
+ *    subtitle  – kleine Zeile (bei "featured" und Kacheln)
+ *    wide      – true = Kachel über die ganze Breite (nur bei layout: "grid")
  *    url       – Ziel-Link
  *    icon      – "youtube" | "instagram" | "tiktok" | "twitch" | "discord" | "mail" | "link"
  *    image     – optional: Pfad zu einem Bild, z. B. "assets/tiktok.jpg"
@@ -29,8 +30,8 @@
  */
 
 const SITE = {
-  name: "Erdem",
-  tagline: "Hier findest du alle meine Kanäle an einem Ort ✨",
+  name: "Erdem G.",
+  tagline: "", // optionaler Spruch unter dem Namen (leer = ausgeblendet)
 
   // Akzentfarbe der Seite (Rahmen, Überschriften, Hervorhebungen). Twitch-Lila = "#9146FF"
   accent: "#9146FF",
@@ -64,7 +65,7 @@ const SITE = {
   //   badge    – z. B. "Neu" (leer = kein Abzeichen)
   //   show     – false = Karte ausblenden
   latestVideo: {
-    show: true,
+    show: false,
     title: "Mein neuestes TikTok",
     url: "https://www.tiktok.com/@erdems.journey/video/7721034662084168993",
     platform: "tiktok",
@@ -72,27 +73,25 @@ const SITE = {
     badge: "Neu",
   },
 
+  // layout: "grid" = Kachel-Raster, "list" = klassische Buttons untereinander
   sections: [
     {
       heading: "", // leer = ohne Überschrift
+      layout: "grid",
+      showLatestVideoAfter: true, // nur sichtbar, wenn latestVideo.show = true
       links: [
         {
-          title: "Mein TikTok",
+          title: "TikTok",
           subtitle: "@erdems.journey",
           url: "https://www.tiktok.com/@erdems.journey",
           icon: "tiktok",
-          image: "",
           gradient: "linear-gradient(135deg, #25f4ee 0%, #1a1a2e 50%, #fe2c55 100%)",
-          style: "featured",
+          wide: true,
+          badge: "",
         },
-      ],
-      showLatestVideoAfter: true, // "Neuestes Video" direkt unter diesem Abschnitt anzeigen
-    },
-    {
-      heading: "Folge mir",
-      links: [
         {
           title: "Instagram",
+          subtitle: "@erdems.journey",
           url: "https://www.instagram.com/erdems.journey",
           icon: "instagram",
           gradient: "linear-gradient(135deg, #feda75 0%, #fa7e1e 30%, #d62976 60%, #4f5bd5 100%)",
@@ -100,6 +99,7 @@ const SITE = {
         },
         {
           title: "Twitch",
+          subtitle: "erdemsjourney",
           url: "https://www.twitch.tv/erdemsjourney",
           icon: "twitch",
           gradient: "linear-gradient(135deg, #a970ff 0%, #6441a5 100%)",
@@ -107,13 +107,15 @@ const SITE = {
         },
         {
           title: "YouTube",
+          subtitle: "ErdemsJourney",
           url: "https://www.youtube.com/@erdem7287",
           icon: "youtube",
           gradient: "linear-gradient(135deg, #ff4e50 0%, #c3142d 100%)",
           badge: "",
         },
         {
-          title: "Discord-Server",
+          title: "Discord",
+          subtitle: "BOOM-CHAT",
           url: "https://discord.gg/dVdvDJ9eHJ",
           icon: "discord",
           gradient: "linear-gradient(135deg, #7984f5 0%, #5865f2 100%)",
@@ -130,23 +132,16 @@ const SITE = {
   //   note    – kleine Zusatzinfo
   //   off     – true = Pause-Tag (wird gedimmt angezeigt)
   // Der heutige Tag wird automatisch hervorgehoben.
+  // compact: true = schmale Zeile mit Tagen und Uhrzeiten, false = großer Kasten mit allen Infos
   schedule: {
     show: true,
+    compact: true,
     heading: "Streamplan",
     intro: "Live auf Twitch – Änderungen kündige ich in meiner Story an.",
     url: "https://www.twitch.tv/erdemsjourney",
     plan: [
-      { name: "Montag", days: [1], times: ["ca. 20:00 – 22:00 Uhr"] },
-      { name: "Dienstag", days: [2], times: [], off: true, note: "Außer es ist in meiner Story angekündigt" },
-      { name: "Mittwoch", days: [3], times: ["12:20 – 12:50 Uhr", "20:30 – 22:30 Uhr"] },
-      { name: "Donnerstag", days: [4], times: ["12:20 – 12:50 Uhr"] },
+      { name: "Mittwoch", days: [3], times: ["20:30 – 22:30 Uhr"] },
       { name: "Freitag", days: [5], times: ["20:15 – ca. 22:00 Uhr"], label: "Blockbuster" },
-      {
-        name: "Samstag & Sonntag",
-        days: [6, 0],
-        times: [],
-        note: "Keine feste Uhrzeit – Ankündigung in meiner Story (z. B. bei Volleyball-Turnieren oder Familienzeit)",
-      },
     ],
   },
 };

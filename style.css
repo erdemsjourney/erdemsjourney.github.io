@@ -119,7 +119,7 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .container {
   max-width: 580px;
   margin: 0 auto;
-  padding: 16px 16px 40px;
+  padding: 16px 16px 18px;
   display: flex;
   flex-direction: column;
 }
@@ -164,7 +164,7 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 :root[data-theme="dark"] .icon-moon { opacity: 0; transform: rotate(90deg) scale(0.5); }
 
 /* ============ Profil (wie Linktree: frei, ohne Karte) ============ */
-.profile { text-align: center; margin: 8px 0 28px; }
+.profile { text-align: center; margin: -8px 0 12px; }
 
 .avatar {
   width: 96px;
@@ -195,6 +195,7 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
   background-clip: text;
   color: transparent;
 }
+.tagline:empty { display: none; }
 .tagline { margin-top: 6px; color: var(--muted); line-height: 1.5; font-size: 0.97rem; }
 
 .socials:empty { display: none; }
@@ -282,6 +283,110 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .link-btn:active { transform: scale(0.98); }
 .link-btn:focus-visible, .featured:focus-visible, .video-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
+/* ============ Kachel-Raster ============ */
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tile-wrap.wide { grid-column: 1 / -1; }
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  padding: 12px 14px;
+  border-radius: 22px;
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(.2,.8,.2,1), background 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+.tile-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  transition: transform 0.4s cubic-bezier(.2,.8,.2,1);
+}
+.tile-icon svg { width: 24px; height: 24px; }
+.tile-text { display: flex; flex-direction: column; min-width: 0; }
+.tile .link-title { text-align: left; }
+.tile-sub { font-size: 0.85rem; color: var(--muted); }
+.tile-wrap .more { top: 10px; right: 8px; margin-top: 0; }
+.wide .tile { flex-direction: row; align-items: center; gap: 14px; padding-right: 52px; }
+.wide .tile-icon { width: 52px; height: 52px; border-radius: 16px; }
+.wide .tile-icon svg { width: 28px; height: 28px; }
+.wide .link-title { font-size: 1.08rem; }
+.tile-wrap.wide .more { top: 50%; margin-top: -18px; }
+.tile:hover, .tile:focus-visible {
+  background: var(--glass-hover);
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--glow, var(--accent)) 55%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--glow, var(--accent)) 35%, transparent),
+              0 10px 34px color-mix(in srgb, var(--glow, var(--accent)) 40%, transparent);
+}
+/* Farbverlauf-Leuchten: Farben je Plattform kommen aus main.js (GLOW_DUO) */
+.duo .tile { position: relative; }
+.duo .tile::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(135deg, var(--glow-a), var(--glow-m) 50%, var(--glow-b));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+.duo .tile:hover::before, .duo .tile:focus-visible::before { opacity: 1; }
+.duo .tile:hover, .duo .tile:focus-visible {
+  border-color: transparent;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--glow-a) 20%, transparent), transparent 45% 55%, color-mix(in srgb, var(--glow-b) 22%, transparent)), var(--glass-hover);
+  box-shadow: -10px -6px 30px color-mix(in srgb, var(--glow-a) 32%, transparent),
+              10px 8px 32px color-mix(in srgb, var(--glow-b) 42%, transparent);
+}
+.tile:hover .tile-icon { transform: rotate(-6deg) scale(1.06); }
+.tile:active { transform: scale(0.98); }
+.tile:focus-visible, .live-bar:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* ============ Live-Zeile (kompakter Streamplan) ============ */
+.live-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  padding: 10px 10px 10px 16px;
+  margin: -14px 0 14px;
+  border-radius: 22px;
+  text-decoration: none;
+}
+.live-bar:hover { background: var(--glass-hover); }
+.live-label { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.92rem; }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.live-chips { display: flex; gap: 6px; }
+.live-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 6px 14px;
+  border-radius: 14px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.live-day { font-weight: 600; }
+.live-time { font-variant-numeric: tabular-nums; }
+.live-tag { margin-left: 6px; padding-left: 7px; border-left: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
+.live-chip.today { background: var(--accent); color: #fff; }
+@media (max-width: 420px) {
+  .live-bar { padding: 10px 8px 10px 14px; gap: 8px; }
+  .live-chips { gap: 5px; }
+  .live-chip { padding: 5px 9px; font-size: 0.79rem; }
+  .live-tag { margin-left: 5px; padding-left: 5px; }
+}
+
 /* ============ Featured-Karte (große Karte mit Bild) ============ */
 .featured {
   display: block;
@@ -325,22 +430,8 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .featured:hover .featured-bg { transform: scale(1.06); }
 
 /* ============ Über mich ============ */
-.about {
-  border-radius: var(--radius);
-  padding: 18px 22px;
-  margin-bottom: 26px;
-  text-align: center;
-}
-.about h2 {
-  font-family: var(--font-display);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 8px;
-}
-.about p { line-height: 1.6; font-size: 0.97rem; }
+.about { max-width: 440px; margin: 0 auto 16px; text-align: center; }
+.about p { line-height: 1.55; font-size: 0.95rem; color: var(--muted); }
 
 /* ============ "Neu"-Badge ============ */
 .badge {
